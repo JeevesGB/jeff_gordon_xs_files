@@ -1,0 +1,18 @@
+#include "types.h"
+#include "globals.h"
+#include "prototypes.h"
+
+undefined4 FUN_00449780(void)
+
+{
+  FUN_00445990(DAT_0067fe40);
+  FUN_00445990(DAT_0067fe48);
+  FUN_00445990(DAT_0067fe64);
+  FUN_00445990(DAT_0067fe70);
+  FUN_00445990(DAT_0067fe50);
+  FUN_00445990(DAT_0067fe54);
+  FUN_00445990(DAT_0067fe58);
+  FUN_00445990(DAT_0067fe4c);
+  FUN_00445990(DAT_0067fe60);
+  return 0;
+}

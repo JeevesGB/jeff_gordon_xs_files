@@ -1,0 +1,100 @@
+#include "types.h"
+#include "globals.h"
+#include "prototypes.h"
+
+undefined4 FUN_00424680(int param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  undefined4 local_54;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  undefined4 local_30;
+  undefined4 local_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
+  undefined4 local_18;
+  undefined4 local_14;
+  undefined4 local_10;
+  undefined4 local_c;
+  undefined4 local_8;
+  undefined4 local_4;
+  
+  iVar2 = *(int *)(param_1 + 4);
+  iVar1 = param_1 + 8;
+  local_6c = *(undefined4 *)(*(int *)(iVar2 + 0x98) + 0x4c);
+  local_68 = *(undefined4 *)(*(int *)(iVar2 + 0x98) + 0x50);
+  local_64 = *(undefined4 *)(*(int *)(iVar2 + 0x98) + 0x54);
+  FUN_00408d20(&local_6c,iVar1,param_1 + 0x5ac,param_1 + 0x60c);
+  FUN_00408d20(&local_6c,iVar1,param_1 + 0x5b8,param_1 + 0x618);
+  FUN_00408d20(&local_6c,iVar1,param_1 + 0x5c4,param_1 + 0x624);
+  FUN_00408d20(&local_6c,iVar1,param_1 + 0x5d0,param_1 + 0x630);
+  FUN_00424660(param_1 + 0x60c,0xf00000);
+  FUN_00424660(param_1 + 0x618,0xf000);
+  FUN_00424660(param_1 + 0x624,0xf0);
+  FUN_00424660(param_1 + 0x630,0xf0f000);
+  FUN_00424660(param_1 + 0x63c,0xf000f0);
+  FUN_00424660(param_1 + 0x648,0xf0f0);
+  FUN_00424660(param_1 + 0x654,0xf0f0f);
+  FUN_00424660(param_1 + 0x660,0xf0fff);
+  local_24 = *(undefined4 *)(param_1 + 0x66c);
+  local_20 = *(undefined4 *)(param_1 + 0x67c);
+  local_1c = *(undefined4 *)(param_1 + 0x674);
+  FUN_00408d20(&local_6c,iVar1,&local_24,&local_24);
+  local_54 = *(undefined4 *)(param_1 + 0x66c);
+  local_50 = *(undefined4 *)(param_1 + 0x67c);
+  local_4c = *(undefined4 *)(param_1 + 0x680);
+  FUN_00408d20(&local_6c,iVar1,&local_54,&local_54);
+  local_3c = *(undefined4 *)(param_1 + 0x678);
+  local_38 = *(undefined4 *)(param_1 + 0x67c);
+  local_34 = *(undefined4 *)(param_1 + 0x680);
+  FUN_00408d20(&local_6c,iVar1,&local_3c,&local_3c);
+  local_c = *(undefined4 *)(param_1 + 0x678);
+  local_8 = *(undefined4 *)(param_1 + 0x67c);
+  local_4 = *(undefined4 *)(param_1 + 0x674);
+  FUN_00408d20(&local_6c,iVar1,&local_c,&local_c);
+  local_60 = *(undefined4 *)(param_1 + 0x66c);
+  local_5c = *(undefined4 *)(param_1 + 0x670);
+  local_58 = *(undefined4 *)(param_1 + 0x680);
+  FUN_00408d20(&local_6c,iVar1,&local_60,&local_60);
+  local_30 = *(undefined4 *)(param_1 + 0x66c);
+  local_2c = *(undefined4 *)(param_1 + 0x670);
+  local_28 = *(undefined4 *)(param_1 + 0x674);
+  FUN_00408d20(&local_6c,iVar1,&local_30,&local_30);
+  local_18 = *(undefined4 *)(param_1 + 0x678);
+  local_14 = *(undefined4 *)(param_1 + 0x670);
+  local_10 = *(undefined4 *)(param_1 + 0x674);
+  FUN_00408d20(&local_6c,iVar1,&local_18,&local_18);
+  local_48 = *(undefined4 *)(param_1 + 0x678);
+  local_44 = *(undefined4 *)(param_1 + 0x670);
+  local_40 = *(undefined4 *)(param_1 + 0x680);
+  FUN_00408d20(&local_6c,iVar1,&local_48,&local_48);
+  FUN_004078b0(local_54,local_50,local_4c,local_3c,local_38,local_34,0xcc0000);
+  FUN_00407900(local_54,local_50,local_4c,local_24,local_20,local_1c);
+  FUN_00407900(local_3c,local_38,local_34,local_c,local_8,local_4);
+  FUN_00407900(local_24,local_20,local_1c,local_c,local_8,local_4);
+  FUN_004078b0(local_60,local_5c,local_58,local_48,local_44,local_40,0xbb);
+  FUN_00407900(local_60,local_5c,local_58,local_30,local_2c,local_28);
+  FUN_00407900(local_48,local_44,local_40,local_18,local_14,local_10);
+  FUN_00407900(local_30,local_2c,local_28,local_18,local_14,local_10);
+  FUN_00407900(local_54,local_50,local_4c,local_60,local_5c,local_58);
+  FUN_00407900(local_3c,local_38,local_34,local_48,local_44,local_40);
+  FUN_00407900(local_24,local_20,local_1c,local_30,local_2c,local_28);
+  FUN_00407900(local_c,local_8,local_4,local_18,local_14,local_10);
+  return 0;
+}

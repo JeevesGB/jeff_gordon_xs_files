@@ -1,0 +1,20 @@
+#include "types.h"
+#include "globals.h"
+#include "prototypes.h"
+
+void FUN_004234d0(void)
+
+{
+  DAT_00529fe0 = DAT_004f7158 + 1000;
+  DAT_00529e68 = DAT_004f7158 + 1000;
+  DAT_00529fe4 = DAT_004f7158 + 1000;
+  DAT_0052a3dc = DAT_004f7158 + 60000;
+  DAT_0052a014 = DAT_004f7158 + 15000;
+  DAT_0052a414 = DAT_004f7158 + 75000;
+  DAT_0052a418 = DAT_004f7158 + 1000;
+  DAT_00529e64 = DAT_004f7158 + 1000;
+  DAT_0052a4d8 = DAT_004f7158 + 1000;
+  DAT_0052a4b8 = DAT_004f7158 + 1000;
+  DAT_0052a4b4 = DAT_004f7158 + 300000;
+  return;
+}
