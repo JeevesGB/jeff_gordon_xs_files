@@ -1,0 +1,15 @@
+GameReComp generated-source budget (measured, not estimated)
+  per-unit soft cap : 8388608 B (8.00 MiB)
+  units             : 4
+  total emitted     : 28705242 B (27.38 MiB)
+  largest unit      : recomp_0001.c 8586605 B (8.19 MiB)
+  units over cap    : 2
+  [!] recomp_0000.c: 8579860 B, +191252 B over cap (858 functions)
+  [!] recomp_0001.c: 8586605 B, +197997 B over cap (567 functions)
+
+per-unit emitted bytes (os.path.getsize):
+  file                        bytes  functions
+  recomp_0000.c             8579860   858
+  recomp_0001.c             8586605   567
+  recomp_0002.c             6277071  1000
+  recomp_0003.c             5261706   568

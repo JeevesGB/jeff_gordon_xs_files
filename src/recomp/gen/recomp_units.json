@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "units": [
+    {
+      "file": "recomp_0000.c",
+      "first_function_index": 0,
+      "last_function_index": 857,
+      "first_address": "0x00401000",
+      "last_address": "0x004298C0",
+      "functions": 858,
+      "bytes": 8579860
+    },
+    {
+      "file": "recomp_0001.c",
+      "first_function_index": 858,
+      "last_function_index": 1424,
+      "first_address": "0x00429E6B",
+      "last_address": "0x0044D006",
+      "functions": 567,
+      "bytes": 8586605
+    },
+    {
+      "file": "recomp_0002.c",
+      "first_function_index": 1425,
+      "last_function_index": 2424,
+      "first_address": "0x0044D0E2",
+      "last_address": "0x180111D0",
+      "functions": 1000,
+      "bytes": 6277071
+    },
+    {
+      "file": "recomp_0003.c",
+      "first_function_index": 2425,
+      "last_function_index": 2992,
+      "first_address": "0x18011260",
+      "last_address": "0x18021C40",
+      "functions": 568,
+      "bytes": 5261706
+    }
+  ],
+  "budget": {
+    "schema": 1,
+    "cap_bytes": 8388608,
+    "unit_count": 4,
+    "total_bytes": 28705242,
+    "largest_unit_bytes": 8586605,
+    "largest_unit_file": "recomp_0001.c",
+    "over_cap_count": 2,
+    "over_cap_units": [
+      {
+        "file": "recomp_0000.c",
+        "bytes": 8579860,
+        "functions": 858,
+        "over_by_bytes": 191252,
+        "single_oversized_function": false
+      },
+      {
+        "file": "recomp_0001.c",
+        "bytes": 8586605,
+        "functions": 567,
+        "over_by_bytes": 197997,
+        "single_oversized_function": false
+      }
+    ],
+    "measured_from": "os.path.getsize(recomp_*.c)"
+  }
+}

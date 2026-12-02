@@ -1,0 +1,170 @@
+1. Top-level boot chain
+TextPE entry (entry)
+│
+├─ GetVersion → version globals
+├─ FUN_00451a40          HeapCreate + internal allocator init
+│     └─ FUN_00451cc0
+├─ FUN_00451840          std handles / CRT IO setup
+├─ FUN_00451830
+├─ GetCommandLineA
+├─ FUN_00451400          environment strings → argv-style table
+├─ FUN_00451150
+├─ FUN_00451060          more CRT/arg parsing
+├─ FUN_0044fc20          __fpmath + atexit tables
+│
+└─ FUN_00437fc0  ★  (WinMain equivalent)
+      │
+      ├─ CoInitialize
+      ├─ RegisterClassA / CreateWindowExA   ("Jeff Gordon XS Racing (TM)")
+      │     WndProc = LAB_00437730
+      │
+      ├─ FUN_004370b0   ★ Graphics / DirectDraw bootstrap
+      ├─ FUN_004375c0   ★ Pixel format / surface setup
+      ├─ FUN_00436090   ★ Set video mode (640×480 etc.)
+      ├─ FUN_00432500
+      ├─ FUN_004333d0   (optional palette from asset)
+      ├─ FUN_00433a90   mouse + secondary cursor assets
+      ├─ FUN_00438940   ★ Create 3D / D3D device
+      ├─ FUN_0044a470   (CD / extra device checks)
+      │
+      ├─ FUN_0041e990   ★★ MAIN GAME INITIALIZATION + RUN
+      │
+      ├─ (COM Release on D3D objects)
+      ├─ FUN_004338f0 / FUN_004350a0 / FUN_00437f00 / FUN_00449780  (cleanup)
+      └─ DestroyWindow → CoUninitialize → return
+
+Suggested modern names
+
+| Address | Role | Suggested name |
+| --- | --- | --- |
+| entry | PE entry | start / CRT entry |
+| FUN_00437fc0 | WinMain | WinMain / GameMain |
+| FUN_004370b0 | DD + display init | Gfx_InitDirectDraw |
+| FUN_004375c0 | Surface / bpp setup | Gfx_InitSurfaces |
+| FUN_00436090 | Mode set | Gfx_SetVideoMode |
+| FUN_00438940 | 3D device | Gfx_Create3DDevice |
+| FUN_0041e990 | Full game bring-up + run | Game_InitAndRun |
+
+
+2. Graphics subsystem (FUN_004370b0 cluster)
+TextFUN_004370b0
+├─ GetDC / GetDeviceCaps          (desktop size, colour depth)
+├─ sets 640×480 centred window vars
+├─ DAT_004f724c = "game.art"
+├─ FUN_004496e0
+├─ FUN_00436f40
+├─ FUN_0041f5e0                   (device enumeration path)
+├─ DirectDrawCreate path
+│     QueryInterface → IDirectDraw4
+│     CreatePalette / SetPalette
+└─ error paths → FUN_004346e0 (printf-style log) + FUN_00434840
+Related:
+
+FUN_00436090 – validates bit depth, calls mode-change helpers (FUN_00435960, FUN_004353f0, …)
+FUN_00438940 – Create3DDevice style COM calls on the DD object
+FUN_004333d0 – loads a 256-colour palette from an asset (magic 0x58) and pushes it via COM
+
+
+3. Core game bring-up (FUN_0041e990) — the heart
+This is the function you will spend the most time on.
+TextFUN_0041e990   (Game_InitAndRun)
+│
+├─ FUN_00437e30(2)                status / progress UI mode
+├─ FUN_0041e2d0("Start")          loading message helper
+├─ FUN_004338f0 / FUN_004350a0 / FUN_004363a0
+├─ read setup.ini (RaceDisplayW/H, FarClip, …)
+│     FUN_0040f200 / FUN_0040f030
+├─ FUN_00437ee0
+├─ FUN_004135f0
+│
+├─ FUN_0041e2d0("Loading Default Values")
+│     └─ FUN_0042ab50             ★ large defaults / config tables (~780 lines)
+│
+├─ FUN_0041e2d0("Loading Art")
+│     └─ FUN_00410010             ★ art / GAME.ART loader
+│
+├─ FUN_0041e2d0("QSound")
+│     └─ FUN_004224f0             QSound init
+├─ FUN_0041e2d0("Loading Sounds")
+│     └─ FUN_004222f0             sound bank load
+│
+├─ FUN_00440e80(...)              some global tuning block
+├─ FUN_0040cd40 / FUN_0042c260
+├─ FUN_00449810 / FUN_00449880
+│
+├─ FUN_00439f40 → CD music init   (error string "CD Music Error")
+│     FUN_0043a280 / FUN_0043a560 / FUN_0043af80
+│
+├─ FUN_004130c0(&DAT_0052cbc0)    ★ CARS LOAD
+│     ├── car shadows: "carshdw", "carshdw1"
+│     ├── FUN_00411940
+│     ├── FUN_00412230(0) … FUN_00412ea0(3) …  (per-car / per-slot loaders)
+│     └── fills large car object array
+│
+├─ FUN_004080a0                   init some fixed HUD/colour tables
+├─ FUN_0040df50(&DAT_00551c00)    ★ track / session data?
+│
+├─ ★ MAIN MODE LOOP
+│     DAT_00551bec = mode index
+│     do {
+│         DAT_00551bec = FUN_00415040(DAT_00551bec);
+│     } while (result >= 0);
+│
+├─ FUN_0040de70
+├─ FUN_00409d60 / FUN_004092c0 / FUN_00413230
+├─ FUN_00437e80
+├─ FUN_00422590 / FUN_0040cdc0 / FUN_00410270   (shutdown audio/art)
+├─ FUN_00413720 / FUN_0043b270 / FUN_0040efe0
+└─ return
+
+4. Main mode / “game state” loop (FUN_00415040)
+This is the state machine. It is called with a mode index and returns the next mode (or negative to exit).
+TextFUN_00415040(mode_index)
+│
+├─ looks up name table  PTR_s_sppsi2k_…[mode]
+├─ FUN_0041e2e0(name) / FUN_00415790(...)
+├─ FUN_00402ee0 / FUN_0040aaa0          mode-specific setup
+├─ audio tempo helpers (FUN_00422fb0 / 22f70 / 23030)
+├─ FUN_00433fe0
+│
+└─ do {                              ← inner frame / update loop
+       FUN_00414ec0()                ← per-frame?
+       FUN_004115c0(track?, cars?, …)
+       FUN_00403810(...)             ← update one object / car?
+       FUN_0041e5d0 / FUN_0041e5f0
+       FUN_00423a50 / FUN_004233e0   ← render path candidates
+       FUN_0040a330                  ← alternate update
+       FUN_00436690                  ← input / pause?
+       … many more mode-specific calls
+   } while (still in this mode);
+
+   return next_mode_or_negative;
+UI / asset strings visible here: arrow sprites, boxes, damage indicators, jgrxs, pcrpm, etc. — classic menu + race HUD.
+This is the function you want to fully reverse first after the boot path. It is the router between menus, car select, race, results, etc.
+
+5. Cars subsystem (FUN_004130c0 and children)
+TextFUN_004130c0(cars_base)
+├─ load shadow sprites (carshdw / carshdw1) via FUN_00445db0
+├─ FUN_00411940
+├─ FUN_00412230(0)   car slot 0
+├─ FUN_004126a0(1)
+├─ FUN_004128c0(2)
+├─ FUN_00412ea0(3)
+├─ FUN_00412ae0(4)
+├─ FUN_00412cc0(5)
+└─ writes into a large structured array at param_1
+     (physics coeffs, mesh refs, colours, …)
+These six slot loaders are good candidates for “load car definition N”.
+
+6. Supporting utility clusters (by address)
+| Range (approx) | Role (from signatures + samples) | Priority for modern port |
+| --- | --- | --- |
+| 0x00401000–0x00408xxx | String tables, small math, HUD/colour init | Medium |
+| 0x00408xxx–0x0040xxxx | Vector / matrix / float helpers | High (replace with modern math) |
+| 0x0040dxxx | Huge set of tiny struct getters/setters (stride 0x29c) | High – these are entity field accessors |
+| 0x00410xxx–0x00415xxx | Art, cars, mode loop, per-frame | Highest |
+| 0x00422xxx | Sound / QSound | High |
+| 0x00432xxx–0x00438xxx | Input assets, graphics, D3D, window | High |
+| 0x00439xxx–0x0043bxxx | CD audio | Low (replace) |
+| 0x00445xxx | File / asset I/O helpers | High |
+| 0x0044cxxx–0x00455xxx | CRT malloc, printf, exit, PE helpers | Ignore / replace with modern CRT |
